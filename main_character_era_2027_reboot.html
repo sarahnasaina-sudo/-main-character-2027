@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171519">
+<title>THE MAIN CHARACTER ERA · 2027</title>
+<style>
+:root{--ink:#19171b;--muted:#77717b;--paper:#f7f3f3;--pink:#e9a9c1;--pink2:#f5d8e3;--line:#e7dfe3;--white:#fff;--shadow:0 12px 32px #25152112}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hero{background:var(--ink);color:white;padding:34px 18px 28px;position:relative;overflow:hidden}.hero:after{content:"♡";position:absolute;font-size:190px;color:#ffffff0b;right:2%;top:-65px;transform:rotate(18deg)}.hero-inner{max-width:1080px;margin:auto;position:relative;z-index:1}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#eab5c9}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,8vw,62px);line-height:.98;margin:13px 0 12px;letter-spacing:-.04em}.hero p{color:#d8d0d5;max-width:560px;font-size:14px;line-height:1.6}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.chip{border:1px solid #ffffff35;border-radius:99px;padding:7px 11px;font-size:11px;color:#f7e8ee}
+nav{position:sticky;top:0;z-index:10;background:#fffdfcf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;gap:7px;overflow:auto;padding:10px max(14px,calc((100% - 1080px)/2));scrollbar-width:none}nav a{white-space:nowrap;text-decoration:none;color:#514a52;font-size:12px;padding:8px 11px;border-radius:99px}nav a:hover{background:var(--pink2);color:var(--ink)}
+main{max-width:1080px;margin:25px auto;padding:0 15px 70px}.section{margin:28px 0 38px;scroll-margin-top:75px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#a36d82}.section h2{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:4px 0 0}.sub{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.panel,.goal,.tile{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:15px}.stat strong{font-family:Georgia,serif;font-size:27px;font-weight:400;display:block}.stat span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.progress{height:7px;background:#f0e8ec;border-radius:99px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;background:var(--pink);width:0%;border-radius:99px;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.goal{padding:17px;position:relative;overflow:hidden}.goal:after{content:attr(data-mark);position:absolute;right:12px;top:8px;font-size:35px;color:#e9a9c155}.goal h3{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:0 40px 6px 0}.goal p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px}.goal label{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-top:1px dashed var(--line);font-size:12px;line-height:1.4}.goal input[type=checkbox]{accent-color:#bd7894;margin-top:2px;width:16px;height:16px;flex:none}.goal label.done span{text-decoration:line-through;color:#a49aa1}.goal-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:10px}
+.panel{padding:17px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;margin:9px 0}.field label{font-size:11px;color:#625a63}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);width:100%;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#ca8ba4;box-shadow:0 0 0 3px #e9a9c133}.field textarea{min-height:86px;resize:vertical}
+.btn{border:0;border-radius:99px;padding:10px 15px;background:var(--ink);color:white;font-size:12px}.btn:hover{opacity:.86}.btn.light{background:var(--pink2);color:var(--ink)}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.list{display:grid;gap:8px;margin-top:12px}.list-item{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:12px}.list-item .grow{flex:1;min-width:0}.list-item small{display:block;color:var(--muted);margin-top:3px}.list-item button{border:0;background:transparent;color:#987184;font-size:17px;padding:3px 7px}.empty{font-size:12px;color:var(--muted);padding:12px 0}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.month{background:white;border:1px solid var(--line);border-radius:12px;padding:10px}.month b{font-size:11px;display:block}.month input{width:100%;border:0;border-bottom:1px solid var(--line);padding:7px 0 3px;font-size:11px;outline:none}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.photo{position:relative;background:#f1e9ed;border-radius:12px;overflow:hidden;aspect-ratio:1}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;top:5px;right:5px;background:#171519cc;color:white;border:0;border-radius:50%;width:27px;height:27px}
+footer{text-align:center;color:var(--muted);font:italic 13px Georgia,serif;padding:25px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#201b21;color:white;padding:10px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}.toast.show{opacity:1}
+@media(min-width:760px){.hero{padding:55px 25px 42px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:23px}.stat span{font-size:9px}.two{grid-template-columns:1fr}.months{grid-template-columns:repeat(3,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.section h2{font-size:25px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">✦ journal digital · édition 2027 ✦</div>
+<h1>THE MAIN<br>CHARACTER ERA</h1>
+<p>Une année pour prendre soin de moi, créer, apprendre, croire, rêver grand et devenir la personne que je veux être. Un petit espace rien qu'à moi.</p>
+<div class="hero-meta"><span class="chip">♡ 2027</span><span class="chip">noir · gris · blanc · rose</span><span class="chip">scrapbook edition</span></div>
+</div></header>
+<nav>
+<a href="#accueil">Accueil</a><a href="#objectifs">Objectifs</a><a href="#livres">Livres</a><a href="#films">365 films</a><a href="#mois">Intentions</a><a href="#souvenirs">Souvenirs</a><a href="#lettre">Lettre à moi</a><a href="#sauvegarde">Sauvegarde</a>
+</nav>
+<main>
+<section class="section" id="accueil">
+<div class="section-head"><div><div class="kicker">mon année, mes règles</div><h2>Bienvenue dans mon 2027 ♡</h2><p class="sub">Chaque petite étape compte. Pas besoin d'être parfaite : juste avancer.</p></div></div>
+<div class="stats">
+<div class="stat"><strong id="doneCount">0</strong><span>objectifs cochés</span><div class="progress"><i id="goalBar"></i></div></div>
+<div class="stat"><strong id="bookCount">0</strong><span>livres ajoutés</span><div class="progress"><i id="bookBar"></i></div></div>
+<div class="stat"><strong id="filmCount">0 / 365</strong><span>films vus</span><div class="progress"><i id="filmBar"></i></div></div>
+</div>
+</section>
+<section class="section" id="objectifs">
+<div class="section-head"><div><div class="kicker">dream big, start small</div><h2>Mes objectifs</h2><p class="sub">Coche les étapes au fur et à mesure. Ta progression se met à jour automatiquement.</p></div></div>
+<div class="grid" id="goalGrid"></div>
+</section>
+<section class="section" id="livres">
+<div class="section-head"><div><div class="kicker">read more, live more</div><h2>Ma bibliothèque ♡</h2></div></div>
+<div class="two"><div class="panel"><h3 style="font:20px Georgia;margin:0">Ajouter un livre</h3>
+<div class="field"><label for="bookTitle">Titre du livre</label><input id="bookTitle" placeholder="Titre…"></div>
+<div class="field"><label for="bookAuthor">Auteur·ice</label><input id="bookAuthor" placeholder="Nom de l'auteur·ice…"></div>
+<div class="field"><label for="bookStatus">Statut</label><select id="bookStatus"><option>À lire</option><option>En cours</option><option>Lu</option><option>Abandonné</option></select></div>
+<button class="btn" id="addBook">Ajouter à ma bibliothèque +</button></div>
+<div class="panel"><h3 style="font:20px Georgia;margin:0">Mes livres</h3><div id="bookList" class="list"><div class="empty">Ta bibliothèque t'attend…</div></div></div></div>
+</section>
+<section class="section" id="films">
+<div class="section-head"><div><div class="kicker">one movie a day energy</div><h2>Mon défi cinéma · 365 films</h2><p class="sub">Ajoute chaque film terminé. Le compteur suit ton challenge.</p></div></div>
+<div class="two"><div class="panel"><h3 style="font:20px Georgia;margin:0">Ajouter un film</h3><div class="field"><label for="filmTitle">Titre du film</label><input id="filmTitle" placeholder="Titre…"></div><div class="field"><label for="filmYear">Année de sortie</label><input id="filmYear" type="number" min="1888" max="2035" placeholder="2027"></div><button class="btn" id="addFilm">Ajouter à mes films +</button></div><div class="panel"><h3 style="font:20px Georgia;margin:0">Ma liste de films</h3><div id="filmList" class="list"><div class="empty">Le premier clap n'a pas encore eu lieu…</div></div></div></div>
+</section>
+<section class="section" id="mois">
+<div class="section-head"><div><div class="kicker">12 chapitres · 12 nouvelles pages</div><h2>Mes intentions mensuelles</h2><p class="sub">Une intention, un mot ou une petite promesse pour chaque mois.</p></div></div>
+<div class="months" id="monthGrid"></div>
+</section>
+<section class="section" id="souvenirs">
+<div class="section-head"><div><div class="kicker">little moments, big memories</div><h2>Ma boîte à souvenirs</h2></div></div>
+<div class="two"><div class="panel"><h3 style="font:20px Georgia;margin:0">Ajouter une photo</h3><p class="sub">Les photos sont conservées dans ce navigateur sur cet appareil.</p><div class="field"><label for="photoInput">Choisir une image</label><input id="photoInput" type="file" accept="image/*"></div><div class="field"><label for="photoCaption">Petite légende</label><input id="photoCaption" placeholder="Ce joli souvenir…"></div><button class="btn" id="addPhoto">Ajouter à mes souvenirs +</button></div><div class="panel"><h3 style="font:20px Georgia;margin:0">Mes souvenirs</h3><div id="photoGallery" class="gallery"></div><div id="photoEmpty" class="empty">Tes futurs souvenirs auront leur place ici ♡</div></div></div>
+</section>
+<section class="section" id="lettre">
+<div class="section-head"><div><div class="kicker">from me, to me</div><h2>Une lettre à ma future moi</h2></div></div>
+<div class="panel"><p class="sub">Écris ici ce que tu veux te rappeler à la fin de cette année.</p><div class="field"><textarea id="futureLetter" placeholder="Chère moi de décembre 2027…"></textarea></div><div class="sub" id="letterSaved">Enregistrement automatique activé ♡</div></div>
+</section>
+<section class="section" id="sauvegarde">
+<div class="section-head"><div><div class="kicker">tes données, ton espace</div><h2>Sauvegarder mon journal</h2><p class="sub">Exporte régulièrement une copie de tes données pour ne rien perdre.</p></div></div>
+<div class="panel"><div class="actions"><button class="btn" id="exportData">Exporter ma sauvegarde ↓</button><label class="btn light" for="importFile">Importer une sauvegarde ↑</label><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn ghost" id="resetData">Réinitialiser le journal</button></div><p class="sub">Important : cette première version enregistre les données sur le navigateur de cet appareil. La synchronisation Android–PC sera ajoutée dans une étape séparée.</p></div>
+</section>
+<footer>fait avec ♡ pour mon année 2027 · THE MAIN CHARACTER ERA</footer>
+</main>
+<div class="toast" id="toast">Enregistré ♡</div>
+<script>
+(function(){
+"use strict";
+const KEY="mainCharacterEra2027_v1";
+const defaultGoals=[
+{title:"Soin de moi & beauté",mark:"♡",desc:"Prendre soin de moi avec douceur et régularité.",tasks:["Construire une routine simple et la suivre","Prendre soin de mes cheveux naturels","Me sentir bien dans mon style","Accorder du temps à mon repos"]},
+{title:"Livres & littérature",mark:"✧",desc:"Faire de la lecture une vraie place dans mon quotidien.",tasks:["Lire régulièrement toute l'année","Découvrir de nouveaux auteurs et genres","Tenir ma bibliothèque à jour","Écrire mes avis et mes citations préférées"]},
+{title:"Cinéma · 365 films",mark:"✿",desc:"Explorer le cinéma, un film après l'autre.",tasks:["Lancer mon challenge des 365 films","Découvrir des classiques","Explorer le cinéma d'horreur et la romance","Noter mes films et mes coups de cœur"]},
+{title:"Écriture & créativité",mark:"✎",desc:"Créer, progresser et écrire mes projets en français.",tasks:["Écrire mes projets personnels uniquement en français","Avancer sur HEARTLESS","Améliorer mon vocabulaire et mon orthographe","Créer régulièrement dans mon journal"]},
+{title:"Sport & énergie",mark:"♡",desc:"Bouger à mon rythme et gagner en énergie.",tasks:["Trouver une routine sportive réaliste","Bouger plusieurs fois par semaine","Améliorer mon endurance et ma souplesse","Suivre mes progrès sans me comparer"]},
+{title:"Foi & spiritualité",mark:"☼",desc:"Approfondir ma relation avec Dieu.",tasks:["Lire la Bible et prendre le temps de comprendre","Garder un temps régulier de prière","Tenir un journal spirituel","Mémoriser des versets et faire un bilan chaque mois"]},
+{title:"Argent & indépendance",mark:"$",desc:"Construire petit à petit plus d'autonomie.",tasks:["Suivre mes dépenses","Mettre de côté dès que possible","Développer une compétence utile","Explorer des revenus complémentaires réalistes"]},
+{title:"Bonheur & épanouissement",mark:"✿",desc:"Faire de la place aux expériences et aux petits bonheurs.",tasks:["Créer de beaux souvenirs","Essayer quelque chose de nouveau","Célébrer mes petites victoires","M'accorder des moments rien qu'à moi"]}
+];
+const months=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+let state={goals:{},books:[],films:[],intentions:{},photos:[],letter:""};
+const $=id=>document.getElementById(id);
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("Stockage plein : exporte tes données ♡");}}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);state={...state,...parsed};}}catch(e){state={goals:{},books:[],films:[],intentions:{},photos:[],letter:""};}if(!state.goals||typeof state.goals!=="object")state.goals={};["books","films","photos"].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});if(!state.intentions||typeof state.intentions!=="object")state.intentions={};}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderGoals(){const root=$("goalGrid");root.innerHTML="";defaultGoals.forEach((g,gi)=>{const checks=state.goals[gi]||[];const card=document.createElement("article");card.className="goal";card.dataset.mark=g.mark;const h=document.createElement("h3");h.textContent=g.title;const p=document.createElement("p");p.textContent=g.desc;card.append(h,p);g.tasks.forEach((task,ti)=>{const label=document.createElement("label");if(checks[ti])label.classList.add("done");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checks[ti];cb.addEventListener("change",()=>{if(!state.goals[gi])state.goals[gi]=[];state.goals[gi][ti]=cb.checked;save();renderGoals();updateStats();});const span=document.createElement("span");span.textContent=task;label.append(cb,span);card.append(label);});const foot=document.createElement("div");foot.className="goal-foot";foot.textContent=(checks.filter(Boolean).length)+" / "+g.tasks.length+" étapes";card.append(foot);root.append(card);});}
+function renderBooks(){const root=$("bookList");root.innerHTML="";if(!state.books.length){root.innerHTML='<div class="empty">Ta bibliothèque t’attend…</div>';return;}state.books.forEach((b,i)=>{const row=document.createElement("div");row.className="list-item";const span=document.createElement("div");span.className="grow";span.textContent=b.title;const small=document.createElement("small");small.textContent=(b.author?b.author+" · ":"")+b.status;span.append(small);const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Supprimer");del.addEventListener("click",()=>{state.books.splice(i,1);save();renderBooks();updateStats();});row.append(span,del);root.append(row);});}
+function renderFilms(){const root=$("filmList");root.innerHTML="";if(!state.films.length){root.innerHTML='<div class="empty">Le premier clap n’a pas encore eu lieu…</div>';return;}state.films.forEach((f,i)=>{const row=document.createElement("div");row.className="list-item";const span=document.createElement("div");span.className="grow";span.textContent=f.title;const small=document.createElement("small");small.textContent=f.year||"Année non précisée";span.append(small);const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Supprimer");del.addEventListener("click",()=>{state.films.splice(i,1);save();renderFilms();updateStats();});row.append(span,del);root.append(row);});}
+function renderMonths(){const root=$("monthGrid");root.innerHTML="";months.forEach((m,i)=>{const box=document.createElement("div");box.className="month";const b=document.createElement("b");b.textContent=m;const input=document.createElement("input");input.placeholder="Mon intention…";input.value=state.intentions[i]||"";input.addEventListener("input",()=>{state.intentions[i]=input.value;save();});box.append(b,input);root.append(box);});}
+function renderPhotos(){const root=$("photoGallery");root.innerHTML="";$("photoEmpty").style.display=state.photos.length?"none":"block";state.photos.forEach((p,i)=>{const box=document.createElement("div");box.className="photo";const img=document.createElement("img");img.src=p.data;img.alt=p.caption||"Souvenir";const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Supprimer la photo");del.addEventListener("click",()=>{state.photos.splice(i,1);save();renderPhotos();});box.append(img,del);root.append(box);});}
+function updateStats(){const total=defaultGoals.reduce((n,g)=>n+g.tasks.length,0);const done=Object.values(state.goals).reduce((n,a)=>n+(Array.isArray(a)?a.filter(Boolean).length:0),0);$("doneCount").textContent=done;$("goalBar").style.width=(done/total*100)+"%";$("bookCount").textContent=state.books.length;$("bookBar").style.width=(Math.min(state.books.length/30,1)*100)+"%";$("filmCount").textContent=state.films.length+" / 365";$("filmBar").style.width=(Math.min(state.films.length/365,1)*100)+"%";}
+$("addBook").addEventListener("click",()=>{const title=$("bookTitle").value.trim();if(!title){toast("Ajoute un titre de livre ♡");return;}state.books.push({title,author:$("bookAuthor").value.trim(),status:$("bookStatus").value});$("bookTitle").value="";$("bookAuthor").value="";save();renderBooks();updateStats();toast("Livre ajouté ♡");});
+$("addFilm").addEventListener("click",()=>{const title=$("filmTitle").value.trim();if(!title){toast("Ajoute un titre de film ♡");return;}state.films.push({title,year:$("filmYear").value.trim()});$("filmTitle").value="";$("filmYear").value="";save();renderFilms();updateStats();toast("Film ajouté 🎬");});
+$("addPhoto").addEventListener("click",()=>{const file=$("photoInput").files[0];if(!file){toast("Choisis une photo d’abord ♡");return;}if(!file.type.startsWith("image/")){toast("Choisis un fichier image.");return;}if(file.size>3*1024*1024){toast("Photo trop lourde : maximum 3 Mo.");return;}const reader=new FileReader();reader.onload=()=>{state.photos.push({data:reader.result,caption:$("photoCaption").value.trim()});save();renderPhotos();$("photoInput").value="";$("photoCaption").value="";toast("Souvenir ajouté ♡");};reader.onerror=()=>toast("Impossible de lire cette image.");reader.readAsDataURL(file);});
+$("futureLetter").addEventListener("input",()=>{state.letter=$("futureLetter").value;save();$("letterSaved").textContent="Enregistré automatiquement ♡";});
+$("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="main-character-era-2027-sauvegarde.json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast("Sauvegarde exportée ♡");});
+$("importFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const incoming=JSON.parse(reader.result);if(!incoming||typeof incoming!=="object")throw new Error("invalid");state={...state,...incoming};loadRender();save();toast("Sauvegarde importée ♡");}catch(err){toast("Fichier de sauvegarde invalide.");}e.target.value="";};reader.readAsText(file);});
+$("resetData").addEventListener("click",()=>{if(!confirm("Effacer toutes les données de ce journal sur cet appareil ? Pense à exporter une sauvegarde avant."))return;localStorage.removeItem(KEY);state={goals:{},books:[],films:[],intentions:{},photos:[],letter:""};loadRender();toast("Journal réinitialisé.");});
+function loadRender(){renderGoals();renderBooks();renderFilms();renderMonths();renderPhotos();$("futureLetter").value=state.letter||"";updateStats();}
+load();loadRender();
+})();
+</script>
+</body>
+</html>
